@@ -1,0 +1,1 @@
+{"name":"@trading-project/planner-ui","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/planner.ts"},"dependencies":{"@trading-project/planner-core":"0.1.0"}}
