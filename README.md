@@ -23,6 +23,10 @@ For the containerized web app: `make up`, then open `http://localhost:8080`. `ma
 
 Use the header button to switch between light and dark mode. On first use, the planner follows your system setting. The web app and extension save their theme choices separately. After rebuilding the extension, reload it from `chrome://extensions` to see changes.
 
+## Language
+
+Use the header language button to switch between English and Persian. The first visit follows the browser language; an explicit choice is saved separately in the web app and Chrome extension. Persian uses a right-to-left layout.
+
 ## Current scope
 
 This foundation supports manual inputs, up to five targets, shared gross calculations, validation, and separate draft persistence. Named saved plans, JSON transfer, richer target results, schema migrations, and full manual Chrome QA remain for later slices. No order placement or chart access is included.

@@ -41,3 +41,15 @@ test('short direction, disabled targets, and margin feasibility', () => {
   const infeasible = calculatePlan({ ...fixture, capital: 100, riskPercent: 100, leverage: 1 });
   assert.equal(infeasible.result?.infeasibleMargin, true);
 });
+
+test('validation returns stable codes for localized messages', () => {
+  assert.equal(calculatePlan({ ...fixture, stopPrice: 100 }).errors.stopPrice, 'stopDifferent');
+  const afterFullClose = calculatePlan({
+    ...fixture,
+    targets: [
+      { id: 'one', enabled: true, price: 105, closePercentOfRemaining: 100 },
+      { id: 'two', enabled: true, price: 110, closePercentOfRemaining: 50 },
+    ],
+  });
+  assert.equal(afterFullClose.errors['targets.1.allocation'], 'earlierTargetCloses');
+});

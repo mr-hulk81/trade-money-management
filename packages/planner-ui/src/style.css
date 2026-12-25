@@ -68,3 +68,9 @@ footer { margin-top: 1.5rem; }
   .planner-header { align-items: flex-start; }
   #theme-toggle { font-size: .85rem; }
 }
+.header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+[dir='rtl'] input[type='number'] { direction: ltr; text-align: right; }
+@media (max-width: 420px) {
+  .planner-header { flex-wrap: wrap; }
+  .header-actions { justify-content: flex-start; }
+}

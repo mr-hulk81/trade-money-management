@@ -7,3 +7,5 @@ The initial vertical slice calculates gross risk, quantity, margin, and remainin
 The supplied Pine Script is the source idea for the inputs and chart levels. Its position-sizing and RR-goal exit calculations are intentionally not ported: the companion specification defines corrected gross sizing and percentages of the remaining position. Chart overlays are outside this first version.
 
 The product name is Trade Money Management. The web and extension adapters read legacy `trading-project.*` draft and theme keys, then write new `trade-money-management.*` keys on the next change.
+
+The shared planner UI owns English and Persian translations and sets document language and direction. The calculator returns language-neutral validation codes. Each app stores its language preference in its own browser storage area.

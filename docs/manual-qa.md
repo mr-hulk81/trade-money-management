@@ -10,3 +10,4 @@ Tested build target: Chrome 114+; the installed Chrome version has not yet been 
 6. Enter an invalid stop and target order; confirm readable errors and no invalid result.
 
 Named plan management and JSON transfer are future slices and are not covered by this baseline.
+7. Switch between English and Persian in the panel. Confirm labels, errors, and results translate; Persian flows right to left. Close and reopen the panel to confirm the language choice remains.
