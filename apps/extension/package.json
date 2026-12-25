@@ -1,1 +1,1 @@
-{"name":"@trading-project/extension","version":"0.1.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"@trading-project/planner-core":"0.1.0","@trading-project/planner-ui":"0.1.0"}}
+{"name":"@trade-money-management/extension","version":"0.1.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"@trade-money-management/planner-core":"0.1.0","@trade-money-management/planner-ui":"0.1.0"}}

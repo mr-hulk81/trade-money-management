@@ -1,5 +1,5 @@
 {
-  "name": "trading-project",
+  "name": "trade-money-management",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,10 +8,10 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @trading-project/web && npm run build -w @trading-project/extension",
+    "build": "npm run build -w @trade-money-management/web && npm run build -w @trade-money-management/extension",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --experimental-strip-types packages/planner-core/src/calculator.test.ts",
-    "dev": "npm run dev -w @trading-project/web"
+    "dev": "npm run dev -w @trade-money-management/web"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

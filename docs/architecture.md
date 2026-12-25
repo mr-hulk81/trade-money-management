@@ -5,3 +5,5 @@ This is one product with two presentation surfaces: `apps/web` and `apps/extensi
 The initial vertical slice calculates gross risk, quantity, margin, and remaining-position target exits. No backend or account authentication is needed yet. The web app is containerized for local serving; the Chrome extension must be loaded unpacked. The two storage areas do not synchronize.
 
 The supplied Pine Script is the source idea for the inputs and chart levels. Its position-sizing and RR-goal exit calculations are intentionally not ported: the companion specification defines corrected gross sizing and percentages of the remaining position. Chart overlays are outside this first version.
+
+The product name is Trade Money Management. The web and extension adapters read legacy `trading-project.*` draft and theme keys, then write new `trade-money-management.*` keys on the next change.

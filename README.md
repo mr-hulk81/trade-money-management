@@ -1,6 +1,6 @@
-# Trading Project
+# Trade Money Management
 
-TypeScript monorepo for a web Trade Planner and Chrome side panel. Both surfaces import the same pure calculator from `packages/planner-core`. `packages/planner-ui` is a small shared first slice. Browser storage stays in each app adapter.
+TypeScript monorepo for the Trade Money Management web planner and Chrome side panel. Both surfaces import the same pure calculator from `packages/planner-core`. `packages/planner-ui` is a small shared first slice. Browser storage stays in each app adapter.
 
 ## Requirements
 

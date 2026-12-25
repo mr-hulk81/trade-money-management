@@ -1,14 +1,14 @@
-# Trading Project: Trade Planner section
+# Trade Money Management: Trade Planner section
 
 ## Purpose
 
-Add a Trade Planner section to the existing Trading Project. A trader enters a proposed long or short trade and sees position sizing, risk, target exits, and cumulative outcomes before placing an order. This document is an implementation handoff, not a request for a separate application.
+Add a Trade Planner section to the existing Trade Money Management application. A trader enters a proposed long or short trade and sees position sizing, risk, target exits, and cumulative outcomes before placing an order. This document is an implementation handoff, not a request for a separate application.
 
 The source idea is the supplied Pine Script indicator, `TCP | Money Management indicator | Crypto Version`. Preserve its useful inputs and chart levels, but use the corrected calculations and target rules below. The companion extension specification is [chrome-side-panel-extension.md](chrome-side-panel-extension.md).
 
 ## Integration instructions for the implementing agent
 
-1. Inspect the Trading Project's framework, routing, design system, state management, persistence, tests, and existing trade data model before editing.
+1. Inspect the Trade Money Management application's framework, routing, design system, state management, persistence, tests, and existing trade data model before editing.
 2. Add the planner to the project's navigation and route conventions. Reuse its components, validation, authentication, and storage patterns where available.
 3. Keep the calculator in a pure, framework-independent module that can be imported by the Chrome extension. Do not copy financial formulas into UI components.
 4. If the project has no persistence mechanism, store drafts locally and label them as local. Do not introduce a new backend solely for this first version.
@@ -121,7 +121,7 @@ Derived results should be recalculated from inputs instead of being treated as a
 
 ## Acceptance criteria
 
-- The section appears in the Trading Project's existing navigation and works on desktop and mobile layouts.
+- The section appears in the Trade Money Management application's existing navigation and works on desktop and mobile layouts.
 - The reference example produces the stated quantities, gross profits, and cumulative R values.
 - Long and short trades use the correct price direction, and disabled targets never alter later results.
 - Every displayed monetary result identifies whether it is risk, margin, notional exposure, or gross profit.

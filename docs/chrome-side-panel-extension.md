@@ -1,12 +1,12 @@
-# Trading Project: Chrome side panel extension
+# Trade Money Management: Chrome side panel extension
 
 ## Purpose
 
-Build a Chrome extension that places the Trade Planner beside a chart as a compact side panel. It is a companion to the Trading Project section described in [trade-planner-section.md](trade-planner-section.md). The extension must import the **same pure calculation module and plan schema** as the web app, rather than maintaining a second implementation of the formulas.
+Build a Chrome extension that places the Trade Planner beside a chart as a compact side panel. It is a companion to the Trade Money Management section described in [trade-planner-section.md](trade-planner-section.md). The extension must import the **same pure calculation module and plan schema** as the web app, rather than maintaining a second implementation of the formulas.
 
 ## Integration instructions for the implementing agent
 
-1. Inspect the Trading Project repository and the completed Trade Planner module first. Use the project's package manager, TypeScript settings, design tokens, and build conventions.
+1. Inspect the Trade Money Management repository and the completed Trade Planner module first. Use the project's package manager, TypeScript settings, design tokens, and build conventions.
 2. Add an extension package/application within that project. Bundle all executable code into the extension output.
 3. Keep browser-specific storage and Chrome API calls behind adapters. The shared calculator must remain browser-independent.
 4. Produce a loadable unpacked extension, build instructions, and a short manual QA checklist. Do not publish it to the Chrome Web Store unless separately requested.
@@ -27,7 +27,7 @@ Use **Manifest V3** and Chrome's `sidePanel` API. Set `minimum_chrome_version` t
 ```json
 {
   "manifest_version": 3,
-  "name": "Trading Project Trade Planner",
+  "name": "Trade Money Management",
   "version": "0.1.0",
   "minimum_chrome_version": "114",
   "permissions": ["sidePanel", "storage"],
@@ -45,7 +45,7 @@ Package the shared calculator and UI JavaScript locally in the extension. Manife
 
 Use `chrome.storage.local` for extension drafts and saved plans, with the versioned schema in the web planner spec. Validate and migrate stored data when the schema changes. The extension's storage is separate from the website's local storage; neither side should claim that plans automatically sync.
 
-JSON export/import can transfer plans between the two surfaces in version 1. Validate imported JSON, reject unsupported schema versions with a useful message, and never execute imported content. If the Trading Project already has account-backed plan storage, synchronization may be designed as a separate feature using that system and its existing authentication model.
+JSON export/import can transfer plans between the two surfaces in version 1. Validate imported JSON, reject unsupported schema versions with a useful message, and never execute imported content. If the Trade Money Management already has account-backed plan storage, synchronization may be designed as a separate feature using that system and its existing authentication model.
 
 ## Optional future chart integration
 

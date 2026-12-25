@@ -1,4 +1,4 @@
-import { calculatePlan, type PlanInput } from '@trading-project/planner-core';
+import { calculatePlan, type PlanInput } from '@trade-money-management/planner-core';
 import './style.css';
 
 export type Theme = 'light' | 'dark';
@@ -46,7 +46,7 @@ export async function mountPlanner(root: HTMLElement, store: DraftStore, fullPla
     }
     else if (saved != null) storageMessage = 'Saved draft is invalid; showing a new draft.';
   } catch { storageMessage = 'Storage unavailable. Changes may not be saved.'; }
-  root.innerHTML = `<main class="planner"><header class="planner-header"><h1>Trade Planner</h1><button type="button" id="theme-toggle">Dark mode</button></header><p>Gross estimates before fees, funding, slippage, and gaps.</p>
+  root.innerHTML = `<main class="planner"><header class="planner-header"><h1>Trade Money Management</h1><button type="button" id="theme-toggle">Dark mode</button></header><p>Gross estimates before fees, funding, slippage, and gaps.</p>
     <form novalidate><div class="fields">
     <label>Direction<select name="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
     <label>Capital (quote)<input name="capital" type="number" step="any"></label>
