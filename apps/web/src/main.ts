@@ -1,5 +1,6 @@
 import { mountPlanner, type DraftStore } from '@trading-project/planner-ui';
 const key = 'trading-project.draft.v1';
+const themeKey = 'trading-project.theme.v1';
 const store: DraftStore = {
   async load() {
     const raw = localStorage.getItem(key);
@@ -9,5 +10,7 @@ const store: DraftStore = {
     return data;
   },
   async save(plan) { localStorage.setItem(key, JSON.stringify({ schemaVersion: 1, plan })); },
+  async loadTheme() { return localStorage.getItem(themeKey); },
+  async saveTheme(theme) { localStorage.setItem(themeKey, theme); },
 };
 void mountPlanner(document.querySelector<HTMLElement>('#app')!, store);

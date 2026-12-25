@@ -1,9 +1,13 @@
 import { calculatePlan, type PlanInput } from '@trading-project/planner-core';
 import './style.css';
 
+export type Theme = 'light' | 'dark';
+
 export interface DraftStore {
   load(): Promise<unknown>;
   save(plan: PlanInput): Promise<void>;
+  loadTheme(): Promise<unknown>;
+  saveTheme(theme: Theme): Promise<void>;
 }
 
 const initial = (): PlanInput => ({
@@ -26,6 +30,14 @@ function isDraft(value: unknown): value is PlanInput {
 export async function mountPlanner(root: HTMLElement, store: DraftStore, fullPlannerUrl?: string): Promise<void> {
   let plan = initial();
   let storageMessage = '';
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let savedTheme: Theme | null = null;
+  try {
+    const value = await store.loadTheme();
+    if (value === 'light' || value === 'dark') savedTheme = value;
+  } catch { storageMessage = 'Theme preference could not be loaded.'; }
+  let theme: Theme = savedTheme ?? (systemTheme.matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
   try {
     const saved = await store.load();
     if (isDraft(saved)) {
@@ -34,7 +46,7 @@ export async function mountPlanner(root: HTMLElement, store: DraftStore, fullPla
     }
     else if (saved != null) storageMessage = 'Saved draft is invalid; showing a new draft.';
   } catch { storageMessage = 'Storage unavailable. Changes may not be saved.'; }
-  root.innerHTML = `<main class="planner"><h1>Trade Planner</h1><p>Gross estimates before fees, funding, slippage, and gaps.</p>
+  root.innerHTML = `<main class="planner"><header class="planner-header"><h1>Trade Planner</h1><button type="button" id="theme-toggle">Dark mode</button></header><p>Gross estimates before fees, funding, slippage, and gaps.</p>
     <form novalidate><div class="fields">
     <label>Direction<select name="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
     <label>Capital (quote)<input name="capital" type="number" step="any"></label>
@@ -48,7 +60,24 @@ export async function mountPlanner(root: HTMLElement, store: DraftStore, fullPla
   const targets = root.querySelector<HTMLElement>('#targets')!;
   const results = root.querySelector<HTMLElement>('#results')!;
   const status = root.querySelector<HTMLElement>('#storage-message')!;
+  const themeToggle = root.querySelector<HTMLButtonElement>('#theme-toggle')!;
   status.textContent = storageMessage;
+  function applyTheme(nextTheme: Theme) {
+    theme = nextTheme;
+    document.documentElement.dataset.theme = theme;
+    themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+  }
+  applyTheme(theme);
+  themeToggle.addEventListener('click', async () => {
+    savedTheme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(savedTheme);
+    try { await store.saveTheme(savedTheme); }
+    catch { status.textContent = 'Theme preference could not be saved.'; }
+  });
+  systemTheme.addEventListener('change', event => {
+    if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
+  });
   for (const field of fields) (form.elements.namedItem(field) as HTMLInputElement).value = Number.isFinite(plan[field]) ? String(plan[field]) : '';
   (form.elements.namedItem('direction') as HTMLSelectElement).value = plan.direction;
   if (fullPlannerUrl) {

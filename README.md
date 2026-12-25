@@ -19,6 +19,10 @@ Open `http://localhost:5173`. Run `npm test`, `npm run typecheck`, and `npm run 
 
 For the containerized web app: `make up`, then open `http://localhost:8080`. `make down` stops it.
 
+## Appearance
+
+Use the header button to switch between light and dark mode. On first use, the planner follows your system setting. The web app and extension save their theme choices separately. After rebuilding the extension, reload it from `chrome://extensions` to see changes.
+
 ## Current scope
 
 This foundation supports manual inputs, up to five targets, shared gross calculations, validation, and separate draft persistence. Named saved plans, JSON transfer, richer target results, schema migrations, and full manual Chrome QA remain for later slices. No order placement or chart access is included.
